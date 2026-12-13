@@ -11,7 +11,15 @@
     contactEmail: 'joshua@sentryaccess.net',
     calendlyUrl: '',
     checkoutEndpoint:
-      'https://keytrack-license.joshua-c77.workers.dev/api/sentry/checkout-session',
+      'https://keytrack-license.joshua-c77.workers.dev/api/creem/checkout',
+    creemProducts: {
+      starter: 'sentry_starter',
+      pro: 'sentry_pro',
+      annualStarter: 'sentry_annual_starter',
+      annualPro: 'sentry_annual_pro',
+      doorPack: 'sentry_door_pack',
+      cameraPack: 'sentry_camera_pack',
+    },
     jurisdiction: 'the state in which Vybelive LLC is organized',
     pricing: {
       currency: 'USD',
@@ -22,7 +30,7 @@
       doorPack: 350,
       cameraPack: 250,
     },
-    stripeLinks: {
+    checkoutLinks: {
       starter: '',
       pro: '',
       annualStarter: '',
@@ -34,10 +42,13 @@
 
   const config = { ...defaults, ...(window.SENTRY_SITE_CONFIG || {}) }
   config.pricing = { ...defaults.pricing, ...(config.pricing || {}) }
-  config.stripeLinks = {
-    ...defaults.stripeLinks,
-    ...(config.stripeLinks || {}),
-    ...(window.SENTRY_STRIPE_LINKS || {}),
+  config.creemProducts = {
+    ...defaults.creemProducts,
+    ...(config.creemProducts || {}),
+  }
+  config.checkoutLinks = {
+    ...defaults.checkoutLinks,
+    ...(config.checkoutLinks || {}),
   }
 
   const planMeta = {
@@ -299,18 +310,22 @@
   }
 
   async function startCheckout(planKey, dialog) {
-    const existingLink = config.stripeLinks[planKey]
+    const existingLink = config.checkoutLinks[planKey]
     if (typeof existingLink === 'string' && /^https:\/\//i.test(existingLink)) {
       window.location.assign(existingLink)
       return
     }
 
-    if (config.checkoutEndpoint) {
+    const productKey = config.creemProducts[planKey]
+    if (config.checkoutEndpoint && productKey) {
       try {
         const response = await fetch(config.checkoutEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan: planKey }),
+          body: JSON.stringify({
+            product_key: productKey,
+            success_url: 'https://sentryaccess.net/pricing.html',
+          }),
         })
         const payload = await response.json().catch(() => ({}))
         if (response.ok && typeof payload.url === 'string') {
@@ -365,7 +380,7 @@
     const banner = document.querySelector('[data-checkout-success]')
     if (!banner) return
     const params = new URLSearchParams(window.location.search)
-    if (params.get('checkout') === 'success') {
+    if (params.get('checkout') === 'success' || params.get('checkout_id')) {
       banner.hidden = false
       banner.scrollIntoView({ block: 'center' })
     }
@@ -486,9 +501,9 @@
     config,
     openContact: (plan) => openContact(plan, dialog),
     isConfigured: {
-      stripe:
+      checkout:
         Boolean(config.checkoutEndpoint) ||
-        Object.values(config.stripeLinks).some((value) =>
+        Object.values(config.checkoutLinks).some((value) =>
           /^https:\/\//i.test(value || ''),
         ),
       email: !isPlaceholderEmail(config.contactEmail),

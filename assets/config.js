@@ -2,10 +2,9 @@
  * Sentry Access website configuration.
  *
  * Edit this file before publishing. No secret keys belong here.
- * Stripe checkout is created by the keytrack-license Cloudflare Worker.
- * Payment Links are still supported as a public fallback URL.
+ * Creem checkout is created by the keytrack-license Cloudflare Worker.
  *
- * See website/README.md for Stripe and deployment details.
+ * See website/README.md for checkout and deployment details.
  */
 window.SENTRY_SITE_CONFIG = {
   brand: 'Sentry Access',
@@ -13,9 +12,19 @@ window.SENTRY_SITE_CONFIG = {
   contactEmail: 'joshua@sentryaccess.net',
   /** Optional scheduling link for deployment calls. */
   calendlyUrl: '',
-  /** Stripe Checkout endpoint (hosted sessions via the license worker). */
+  /** Creem checkout endpoint (hosted sessions via the license worker). */
   checkoutEndpoint:
-    'https://keytrack-license.joshua-c77.workers.dev/api/sentry/checkout-session',
+    'https://keytrack-license.joshua-c77.workers.dev/api/creem/checkout',
+  /** Creem product keys for each plan. */
+  creemProducts: {
+    starter: 'sentry_starter',
+    pro: 'sentry_pro',
+
+    annualStarter: 'sentry_annual_starter',
+    annualPro: 'sentry_annual_pro',
+    doorPack: 'sentry_door_pack',
+    cameraPack: 'sentry_camera_pack',
+  },
   /** Used in the Terms page. Matches the KeyAudit Pro terms. */
   jurisdiction: 'the state in which Vybelive LLC is organized',
 
@@ -30,10 +39,10 @@ window.SENTRY_SITE_CONFIG = {
   },
 
   /**
-   * Paste Stripe Payment Links here, or let scripts/stripe-setup.mjs fill
-   * assets/stripe.generated.js automatically.
+   * Optional full checkout URLs. Leave blank to create a Creem checkout
+   * session through checkoutEndpoint.
    */
-  stripeLinks: {
+  checkoutLinks: {
     starter: '',
     pro: '',
     annualStarter: '',
