@@ -324,7 +324,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             product_key: productKey,
-            success_url: 'https://sentryaccess.net/pricing.html',
+            success_url: 'https://sentryaccess.net/license.html',
           }),
         })
         const payload = await response.json().catch(() => ({}))

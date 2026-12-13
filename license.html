@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Get your license - Sentry Access</title>
+    <meta name="description" content="Download the signed Sentry Access .lic file for your purchase or apply a capacity pack to an existing license." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://keytrack-license.joshua-c77.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script defer src="assets/config.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Sentry Access home">
+          <img src="assets/logo.svg" alt="" width="38" height="38" />
+          <span><span class="brand-name">SENTRY</span><span class="brand-sub">Access control</span></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="platform.html">Platform</a>
+          <a href="tour.html">Tour</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="integrators.html">Integrators</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="security.html">Security</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost btn-sm" href="spec-sheet.html">Spec sheet</a>
+          <a class="btn btn-primary btn-sm" href="pricing.html">Buy Pro</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Already purchased</p>
+          <h1>Get your Sentry Access license.</h1>
+          <p class="lede">
+            Download the signed <strong>.lic</strong> file for your order. For a capacity pack or
+            annual support, paste your current license file so the add-on is merged into it.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid-2">
+          <div class="panel">
+            <form id="license-form">
+              <label class="form-field">
+                <span>Creem checkout ID</span>
+                <input class="input" id="checkout-id" name="checkout_id" autocomplete="off" placeholder="ch_..." />
+              </label>
+              <label class="form-field">
+                <span>Customer or company name</span>
+                <input class="input" id="company" name="company" autocomplete="organization" placeholder="Acme Security" />
+                <small class="tiny muted">Used on a new license. Leave blank to use the name on the order.</small>
+              </label>
+              <label class="form-field">
+                <span>Site ID <span class="muted">(optional)</span></span>
+                <input class="input" id="site-id" name="site_id" autocomplete="off" placeholder="site-main" />
+                <small class="tiny muted">Binds the license to one site. Leave blank for an unbound license.</small>
+              </label>
+              <label class="form-field">
+                <span>Current license <span class="muted">(for capacity packs or annual support)</span></span>
+                <textarea class="input" id="current-license" name="current_license" rows="7" placeholder='{"format":"sentry-access-license", ...}'></textarea>
+                <small class="tiny muted">Paste the entire .lic file. Leave blank for a new Starter or Pro license.</small>
+              </label>
+              <button class="btn btn-primary" id="submit-button" type="submit">Get my license</button>
+            </form>
+            <p id="status" class="status" role="status"></p>
+          </div>
+
+          <div class="panel" id="result" hidden>
+            <p class="eyebrow">License ready</p>
+            <h2 id="result-title">Your signed license</h2>
+            <p class="muted" id="result-summary"></p>
+            <div class="button-row" style="margin-top: 18px">
+              <a class="btn btn-primary" id="download-license" href="#" download>Download .lic file</a>
+              <a class="btn btn-ghost" href="app.html">Open Sentry Access</a>
+            </div>
+            <p class="tiny muted" style="margin-top: 18px">
+              Open Sentry Access, choose <strong>License</strong>, and import the downloaded file.
+              Keep the file backed up. It is your proof of entitlement.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand"><img src="assets/logo.svg" alt="" width="34" height="34" /><span><span class="brand-name">SENTRY</span><span class="brand-sub">Access control</span></span></div>
+          <p class="muted small">Local-first biometric verification, door control, camera intelligence, and audit for security integrators.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="license.html">License lookup</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="container footer-bottom"><span>© 2026 Vybelive LLC. All rights reserved.</span><a href="mailto:support@sentryaccess.net">support@sentryaccess.net</a></div>
+    </footer>
+
+    <script defer src="assets/license.js"></script>
+  </body>
+</html>
