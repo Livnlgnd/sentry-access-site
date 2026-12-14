@@ -2,7 +2,7 @@
  * Sentry Access website configuration.
  *
  * Edit this file before publishing. No secret keys belong here.
- * Creem checkout is created by the keytrack-license Cloudflare Worker.
+ * Polar checkout is created by the keytrack-license Cloudflare Worker.
  *
  * See website/README.md for checkout and deployment details.
  */
@@ -12,10 +12,10 @@ window.SENTRY_SITE_CONFIG = {
   contactEmail: 'joshua@sentryaccess.net',
   /** Optional scheduling link for deployment calls. */
   calendlyUrl: '',
-  /** Creem checkout endpoint (hosted sessions via the license worker). */
+  /** Polar checkout endpoint (hosted sessions via the license worker). */
   checkoutEndpoint:
-    'https://keytrack-license.joshua-c77.workers.dev/api/creem/checkout',
-  /** Creem product keys for each plan. */
+    'https://keytrack-license.joshua-c77.workers.dev/api/polar/checkout',
+  /** Polar product keys for each plan. */
   creemProducts: {
     starter: 'sentry_starter',
     pro: 'sentry_pro',
@@ -39,7 +39,7 @@ window.SENTRY_SITE_CONFIG = {
   },
 
   /**
-   * Optional full checkout URLs. Leave blank to create a Creem checkout
+   * Optional full checkout URLs. Leave blank to create a Polar checkout
    * session through checkoutEndpoint.
    */
   checkoutLinks: {

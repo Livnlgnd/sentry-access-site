@@ -11,7 +11,7 @@
     contactEmail: 'joshua@sentryaccess.net',
     calendlyUrl: '',
     checkoutEndpoint:
-      'https://keytrack-license.joshua-c77.workers.dev/api/creem/checkout',
+      'https://keytrack-license.joshua-c77.workers.dev/api/polar/checkout',
     creemProducts: {
       starter: 'sentry_starter',
       pro: 'sentry_pro',
@@ -324,7 +324,8 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             product_key: productKey,
-            success_url: 'https://sentryaccess.net/license.html',
+            success_url:
+              'https://sentryaccess.net/license.html?checkout_id={CHECKOUT_ID}',
           }),
         })
         const payload = await response.json().catch(() => ({}))

@@ -1,4 +1,5 @@
-const API = 'https://keytrack-license.joshua-c77.workers.dev/api/creem/sentry/license'
+const CREEM_API = 'https://keytrack-license.joshua-c77.workers.dev/api/creem/sentry/license'
+const POLAR_API = 'https://keytrack-license.joshua-c77.workers.dev/api/polar/sentry/license'
 const form = document.getElementById('license-form')
 const checkoutInput = document.getElementById('checkout-id')
 const companyInput = document.getElementById('company')
@@ -20,15 +21,16 @@ function setStatus(message, tone) {
 
 async function requestLicense() {
   const checkoutId = checkoutInput.value.trim()
-  if (!/^ch_/.test(checkoutId)) {
-    setStatus('Enter the Creem checkout ID from your receipt.', 'error')
+  const isPolar = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(checkoutId)
+  if (!isPolar && !/^ch_/.test(checkoutId)) {
+    setStatus('Enter the Polar checkout ID from your receipt.', 'error')
     return
   }
   submitButton.disabled = true
   submitButton.textContent = 'Generating…'
   setStatus('Checking payment and signing your license…', 'loading')
   try {
-    const response = await fetch(API, {
+    const response = await fetch(isPolar ? POLAR_API : CREEM_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
