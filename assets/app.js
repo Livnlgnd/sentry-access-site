@@ -309,6 +309,30 @@
     }
   }
 
+  const POLAR_EMBED_SRC =
+    'https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.1/dist/embed.global.js'
+
+  function loadPolarEmbed() {
+    if (window.Polar?.EmbedCheckout) return Promise.resolve(window.Polar.EmbedCheckout)
+    return new Promise((resolve, reject) => {
+      let script = document.querySelector('script[data-polar-embed]')
+      if (!script) {
+        script = document.createElement('script')
+        script.src = POLAR_EMBED_SRC
+        script.async = true
+        script.dataset.polarEmbed = 'true'
+        document.head.appendChild(script)
+      }
+      script.addEventListener('load', () => {
+        if (window.Polar?.EmbedCheckout) resolve(window.Polar.EmbedCheckout)
+        else reject(new Error('Polar checkout did not load.'))
+      })
+      script.addEventListener('error', () =>
+        reject(new Error('Polar checkout did not load.')),
+      )
+    })
+  }
+
   async function startCheckout(planKey, dialog) {
     const existingLink = config.checkoutLinks[planKey]
     if (typeof existingLink === 'string' && /^https:\/\//i.test(existingLink)) {
@@ -326,11 +350,17 @@
             product_key: productKey,
             success_url:
               'https://sentryaccess.net/license.html?checkout_id={CHECKOUT_ID}',
+            embed_origin: window.location.origin,
           }),
         })
         const payload = await response.json().catch(() => ({}))
         if (response.ok && typeof payload.url === 'string') {
-          window.location.assign(payload.url)
+          try {
+            const EmbedCheckout = await loadPolarEmbed()
+            await EmbedCheckout.create(payload.url, { theme: 'light' })
+          } catch {
+            window.location.assign(payload.url)
+          }
           return
         }
       } catch {
