@@ -20,7 +20,7 @@
       doorPack: 'sentry_door_pack',
       cameraPack: 'sentry_camera_pack',
     },
-    jurisdiction: 'the state in which Vybelive LLC is organized',
+    jurisdiction: 'the State of California',
     pricing: {
       currency: 'USD',
       starter: 750,

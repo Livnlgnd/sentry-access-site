@@ -25,8 +25,8 @@ window.SENTRY_SITE_CONFIG = {
     doorPack: 'sentry_door_pack',
     cameraPack: 'sentry_camera_pack',
   },
-  /** Used in the Terms page. Matches the KeyAudit Pro terms. */
-  jurisdiction: 'the state in which Vybelive LLC is organized',
+  /** Used in the Terms page. */
+  jurisdiction: 'the State of California',
 
   pricing: {
     currency: 'USD',
